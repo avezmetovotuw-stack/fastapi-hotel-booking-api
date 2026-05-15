@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: fastapi-hotel-booking-api
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: APP_NAME
+        value: Hotel Booking API
+      - key: DEBUG
+        value: false
+      - key: DATABASE_URL
+        value: sqlite:///./hotel.db
