@@ -128,3 +128,10 @@ Farqi:
 
 /           → oddiy bosh endpoint
 /health     → server holatini tekshiruvchi endpoint
+
+
+
+Loyiha Render serveriga deploy qilingan.
+Docker orqali containerized qilingan.
+Internet orqali ishlaydi.
+Swagger documentation /docs endpoint orqali ochiladi.

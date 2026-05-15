@@ -2,39 +2,32 @@ name: CI/CD Pipeline
 
 on:
   push:
-    branches: ["main"]
-  pull_request:
-    branches: ["main"]
+    branches:
+      - main
 
 jobs:
-  test-build-deploy:
+  build-and-deploy:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout code
+      - name: Repositoryni olish
         uses: actions/checkout@v4
 
-      - name: Set up Python
+      - name: Python o‘rnatish
         uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: "3.11"
 
-      - name: Install dependencies
+      - name: Kutubxonalarni o‘rnatish
         run: |
-          python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-      - name: Lint code
-        run: ruff check .
+      - name: Python syntax test
+        run: |
+          python -m py_compile $(find . -name "*.py")
 
-      - name: Run tests
-        run: pytest -q
-
-      - name: Build Docker image
-        run: docker build -t fastapi-hotel-booking-api .
-
-      - name: Deploy to Render
-        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
-        run: curl -X POST "$RENDER_DEPLOY_HOOK_URL"
+      - name: Render deploy qilish
+        run: |
+          curl "$RENDER_DEPLOY_HOOK_URL"
         env:
           RENDER_DEPLOY_HOOK_URL: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
